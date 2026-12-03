@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4dc">
+  <meta name="description" content="Chốt Đơn Không Chốt Bẫy! — game 2D vui học cách an toàn trên mạng ngày Tết.">
+  <title>Chốt Đơn Không Chốt Bẫy!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="safety-engine.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="homeScreen" class="screen home-screen">
+      <div class="home-decoration deco-lantern left">🏮</div>
+      <div class="home-decoration deco-lantern right">🏮</div>
+      <div class="home-card">
+        <div class="home-brand"><span>🧧</span><span>GAME GIÁO DỤC • TẾT AN TOÀN SỐ</span></div>
+        <h1>Chốt Đơn<br><em>Không Chốt Bẫy!</em></h1>
+        <p class="home-lead">Theo chân Minh qua phố Tết, nhận diện những chiếc bẫy trên mạng và giữ an toàn cho món quà dành tặng bố mẹ.</p>
+        <div class="home-characters" aria-hidden="true">
+          <div class="character-showcase minh-show">🧒🏻<span>Minh</span></div>
+          <div class="home-gift">🎁</div>
+          <div class="character-showcase miu-show">🐱<span>Miu</span></div>
+        </div>
+        <div class="home-actions">
+          <button id="beginStory" class="btn btn-primary btn-large">Bắt đầu câu chuyện <span>→</span></button>
+          <button id="resumeStory" class="btn btn-soft" hidden>Tiếp tục hành trình</button>
+          <button id="openGuide" class="btn btn-text">Cách chơi</button>
+        </div>
+        <p class="home-note">🎮 Không cần tài khoản • Biệt danh không gửi lên mạng • Không dùng tiền thật</p>
+      </div>
+      <div class="home-footer">Một câu chuyện nhỏ về lòng tốt và sự tỉnh táo trên Internet</div>
+    </section>
+
+    <section id="introScreen" class="screen intro-screen" hidden aria-live="polite">
+      <div class="intro-scene scene-family" data-scene="0">
+        <div class="scene-art house-art"><div class="roof"></div><div class="window">✨</div><div class="inside-family">👨‍👩‍👦</div><div class="apricot-tree">🌼🌿</div><div class="red-banner">Chúc Mừng Năm Mới</div></div>
+        <div class="scene-copy"><span class="scene-kicker">MỘT CÁI TẾT ĐANG ĐẾN GẦN</span><h2>Nhà mình rộn ràng chuẩn bị Tết</h2><p>Đèn lồng đỏ, cành mai vàng và tiếng cười ấm áp khắp căn nhà.</p></div>
+      </div>
+      <div class="intro-scene scene-thought" data-scene="1" hidden>
+        <div class="thought-art"><span class="big-minh">🧒🏻</span><span class="thought-bubble">🎁<br>💭</span><span class="tiny-family">👨‍👩‍👦</span></div>
+        <div class="scene-copy"><span class="scene-kicker">MINH CÓ MỘT Ý TƯỞNG</span><h2>Minh muốn tự chọn quà cho bố mẹ</h2><p>“Tết này mình muốn dành tiền tiết kiệm để mua một món quà thật ý nghĩa cho bố mẹ!”</p></div>
+      </div>
+      <div class="intro-scene scene-piggy" data-scene="2" hidden>
+        <div class="piggy-art"><span>🐷</span><span class="coin-pop">🪙 🪙 🪙</span></div>
+        <div class="scene-copy"><span class="scene-kicker">ỐNG TIẾT KIỆM SẴN SÀNG</span><h2>100 xu cho hành trình của Minh</h2><p>Hãy tỉnh táo trước những lời mời gọi trên mạng để giữ tiền mua quà nhé!</p></div>
+      </div>
+      <div class="intro-scene scene-city" data-scene="3" hidden>
+        <div class="city-art"><span>🏠</span><span>🏬</span><span>🏪</span><span>📮</span><span>🏮</span><span>🌳</span></div>
+        <div class="scene-copy"><span class="scene-kicker">MỞ CỬA PHỐ TẾT SỐ</span><h2>Mỗi góc phố có một câu chuyện</h2><p>Đi cùng Minh khám phá cửa hàng, tin nhắn và những dấu hiệu thật – giả.</p></div>
+      </div>
+      <div class="intro-bottom"><div class="intro-progress"><span id="introProgress"></span></div><span id="introCounter">01 / 04</span><button id="skipIntro" class="btn btn-soft">Bỏ qua ⏭</button></div>
+    </section>
+
+    <section id="guideScreen" class="screen guide-screen" hidden>
+      <div class="guide-card">
+        <div class="guide-mascot">🐱</div>
+        <span class="eyebrow">MIU NHẮC NHẸ</span>
+        <h2>Ba bước để an toàn trên mạng</h2>
+        <div class="safety-steps">
+          <article><span class="step-icon">🛑</span><b>1. Dừng lại</b><p>Đừng vội bấm link, chuyển tiền hay gửi mã bí mật.</p></article>
+          <article><span class="step-icon">🔎</span><b>2. Kiểm tra</b><p>Nhìn kỹ tài khoản, địa chỉ, giá và những dấu hiệu bất thường.</p></article>
+          <article><span class="step-icon">🧑‍🧑‍🧒</span><b>3. Hỏi người lớn</b><p>Nếu chưa chắc, hãy hỏi bố mẹ hoặc thầy cô đáng tin cậy.</p></article>
+        </div>
+        <div class="guide-controls"><div><b>Điều khiển trên máy tính</b><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> hoặc phím mũi tên để đi · <kbd>E</kbd> để tương tác</p></div><div><b>Trên điện thoại</b><p>Dùng nút mũi tên và nút TƯƠNG TÁC trên màn hình.</p></div></div>
+        <button id="enterTown" class="btn btn-primary btn-large">Vào phố Tết <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen" hidden>
+      <header class="game-header">
+        <a class="game-logo" href="#" id="backHome" aria-label="Về trang chủ">🧧 <span>Chốt Đơn<br><b>Không Chốt Bẫy!</b></span></a>
+        <div class="hud" id="hud" hidden>
+          <div class="hud-chip coin-chip"><span>🪙</span><b id="coinCount">100</b><small>xu</small></div>
+          <div class="hud-chip"><span>🏅</span><b id="badgeCount">0</b><small>huy hiệu</small></div>
+          <div class="hud-progress"><div><b id="progressCount">0/15</b><small>nhiệm vụ</small></div><span class="progress-track"><i id="progressBar"></i></span></div>
+        </div>
+        <button id="soundToggle" class="icon-button" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">🔈</button>
+      </header>
+
+      <div id="townScreen" class="town-layout">
+        <div class="town-main">
+          <div class="town-heading"><div><span class="eyebrow">TẾT ĐÃ VỀ TRÊN PHỐ</span><h2>Phố Hoa Nhỏ <span>🌼</span></h2></div><div class="town-heading-actions"><span id="missionHint" class="mission-hint">Dạo quanh và khám phá nhé!</span><button id="startGame" class="btn btn-primary start-game">Bắt đầu chơi <span>▶</span></button></div></div>
+          <div class="map-frame">
+            <div id="world" class="world" role="application" tabindex="0" aria-label="Bản đồ phố Tết. Dùng phím mũi tên để di chuyển Minh.">
+              <canvas id="mapCanvas" width="1100" height="700" aria-hidden="true"></canvas>
+              <div class="map-sign sign-top">PHỐ HOA NHỎ <span>🏮</span></div>
+              <div class="map-sign sign-bottom">CHÚC MỪNG NĂM MỚI · AN TOÀN MỖI NGÀY</div>
+              <div class="zone-marker" data-zone="home" style="--x:16%;--y:38%"><button aria-label="Nhà của Minh">🏡<i hidden></i></button><span>Nhà Minh</span></div>
+              <div class="zone-marker" data-zone="shops" style="--x:46%;--y:39%"><button aria-label="Khu phố mua sắm">🛍️<i hidden></i></button><span>Phố mua sắm</span></div>
+              <div class="zone-marker" data-zone="market" style="--x:80%;--y:39%"><button aria-label="Siêu thị mini">🛒<i hidden></i></button><span>Siêu thị mini</span></div>
+              <div class="zone-marker" data-zone="post" style="--x:20%;--y:80%"><button aria-label="Bưu điện">📮<i hidden></i></button><span>Bưu điện</span></div>
+              <div class="zone-marker" data-zone="square" style="--x:57%;--y:79%"><button aria-label="Quảng trường">🎏<i hidden></i></button><span>Quảng trường</span></div>
+              <button class="map-npc" data-zone="shops" style="--x:52%;--y:49%" aria-label="Trò chuyện với bạn nhỏ ở phố mua sắm"><span>🧑🏻‍🦰</span><small>Chào Minh!</small></button>
+              <button class="map-npc npc-market" data-zone="market" style="--x:86%;--y:49%" aria-label="Trò chuyện với cô bán hàng"><span>👩🏻</span><small>Ghé xem nhé</small></button>
+              <button class="map-npc npc-post" data-zone="post" style="--x:25%;--y:82%" aria-label="Trò chuyện với nhân viên bưu điện"><span>👨🏻‍💼</span><small>Bưu kiện đây!</small></button>
+              <button class="map-npc npc-square" data-zone="square" style="--x:63%;--y:82%" aria-label="Trò chuyện với bạn ở quảng trường"><span>🧒🏽</span><small>Đi chơi Tết!</small></button>
+              <div id="minh" class="player" role="img" aria-label="Minh"><span class="player-shadow"></span><span class="player-body">🧒🏻</span><span class="player-name">Minh</span></div>
+              <div id="interactionTip" class="interaction-tip" hidden>Nhấn <kbd>E</kbd> để tương tác</div>
+              <div id="mapToast" class="map-toast" role="status" aria-live="polite"></div>
+            </div>
+            <div class="mobile-controls" aria-label="Điều khiển Minh">
+              <div class="dpad"><button data-dir="up" aria-label="Đi lên">▲</button><button data-dir="left" aria-label="Đi trái">◀</button><button data-dir="down" aria-label="Đi xuống">▼</button><button data-dir="right" aria-label="Đi phải">▶</button></div>
+              <button id="touchInteract" class="btn btn-primary touch-interact">TƯƠNG TÁC</button>
+            </div>
+            <div id="questPrompt" class="quest-prompt" hidden><span>✨</span><div><b>Nhiệm vụ mới ở gần đây</b><small id="questPromptText">Hãy khám phá địa điểm!</small></div><button id="questPromptAction" class="btn btn-primary">Khám phá</button></div>
+          </div>
+          <div class="map-legend"><span>🟡 <b>Dấu chấm than</b> là nơi có nhiệm vụ</span><span><kbd>WASD</kbd> di chuyển</span><span><kbd>E</kbd> tương tác</span></div>
+        </div>
+        <aside class="town-side">
+          <div class="miu-side-card"><div class="miu-side-avatar">🐱</div><div><b>Miu đồng hành</b><p id="miuBubble">Chào Minh! Mình cùng khám phá phố Tết nhé.</p></div></div>
+          <div class="town-map-card"><div class="side-card-title"><b>Địa điểm</b><span>📍</span></div><button class="location-row" data-goto="home"><span>🏡</span><span><b>Nhà của Minh</b><small>Điểm khởi hành</small></span></button><button class="location-row" data-goto="shops"><span>🛍️</span><span><b>Khu phố mua sắm</b><small>Quà Tết & lời mời hấp dẫn</small></span></button><button class="location-row" data-goto="market"><span>🛒</span><span><b>Siêu thị mini</b><small>Kệ hàng & ứng dụng mua sắm</small></span></button><button class="location-row" data-goto="post"><span>📮</span><span><b>Bưu điện</b><small>Bưu kiện và giao nhận</small></span></button><button class="location-row" data-goto="square"><span>🎏</span><span><b>Quảng trường</b><small>Bảng tin cộng đồng</small></span></button></div>
+          <div class="safety-reminder"><span>💡</span><p><b>Nhớ nhé:</b> Dừng lại · Kiểm tra · Hỏi người lớn</p></div>
+        </aside>
+      </div>
+
+      <section id="resultScreen" class="result-screen" hidden></section>
+    </section>
+
+    <div id="playerNameModal" class="modal-layer" hidden aria-modal="true" role="dialog" aria-labelledby="playerNameTitle" aria-describedby="playerNameHelp playerNameError">
+      <form id="playerNameForm" class="nickname-card">
+        <span class="nickname-mascot" aria-hidden="true">🐱</span>
+        <span class="eyebrow">LƯU THÀNH TÍCH</span>
+        <h2 id="playerNameTitle">Chọn biệt danh của bạn</h2>
+        <p id="playerNameHelp">Biệt danh sẽ xuất hiện trên bảng thành tích của lượt chơi. Đừng dùng họ tên thật, trường/lớp, số điện thoại hay email nhé.</p>
+        <label for="playerNameInput">Biệt danh (tối đa 18 ký tự)</label>
+        <input id="playerNameInput" name="nickname" type="text" maxlength="18" autocomplete="off" autocapitalize="words" placeholder="Ví dụ: Mai Vàng" required>
+        <p id="playerNameError" class="nickname-error" role="status" aria-live="polite"></p>
+        <div class="nickname-actions"><button id="cancelPlayerName" class="btn btn-soft" type="button">Để sau</button><button class="btn btn-primary" type="submit">Tiếp tục <span>→</span></button></div>
+      </form>
+    </div>
+
+    <div id="questionLayer" class="modal-layer" hidden aria-modal="true" role="dialog" aria-labelledby="questionTitle">
+      <article class="question-card">
+        <div class="modal-topline"><span id="questionLocation" class="pill">📍 Phố Tết</span><span id="questionNumber" class="pill pill-progress">Nhiệm vụ 1/15</span><button id="closeQuestion" class="icon-button close-button" aria-label="Đóng">×</button></div>
+        <div class="question-content">
+          <div class="scenario-illustration" id="scenarioIllustration"></div>
+          <div class="scenario-copy"><span id="questionKind" class="eyebrow">TIN NHẮN MỚI</span><h2 id="questionTitle"></h2><div id="questionBody" class="question-body"></div><div id="answerArea" class="answer-area"></div></div>
+        </div>
+        <div class="answer-feedback" id="answerFeedback" hidden></div>
+      </article>
+    </div>
+
+    <div id="explanationLayer" class="modal-layer" hidden aria-modal="true" role="dialog" aria-labelledby="feedbackTitle">
+      <article class="feedback-card">
+        <div id="feedbackIcon" class="feedback-icon">🐱</div><span id="feedbackEyebrow" class="eyebrow">MIU GIẢI THÍCH</span><h2 id="feedbackTitle"></h2><div id="feedbackDetails" class="feedback-details"></div>
+        <button id="continueMission" class="btn btn-primary btn-large">Tiếp tục hành trình <span>→</span></button>
+      </article>
+    </div>
+
+    <div id="guideModal" class="modal-layer" hidden aria-modal="true" role="dialog" aria-labelledby="guideModalTitle">
+      <article class="guide-modal-card"><button class="icon-button close-button" data-close="guideModal" aria-label="Đóng">×</button><div class="guide-mascot">🐱</div><span class="eyebrow">MIU NHẮC NHẸ</span><h2 id="guideModalTitle">Cách chơi</h2><p>Đi bộ quanh Phố Hoa Nhỏ bằng phím mũi tên hoặc WASD. Đến gần địa điểm có dấu <b>!</b>, nhấn <kbd>E</kbd> hoặc bấm vào biểu tượng để xem nhiệm vụ. Mỗi câu xong, Minh trở lại bản đồ để đi đến điểm tiếp theo.</p><p>Trả lời đúng nhận huy hiệu. Chỉ khi gặp tình huống giả mà chọn <b>THẬT</b>, Minh mất 10 xu. Không có giao dịch bằng tiền thật.</p><button class="btn btn-primary" data-close="guideModal">Đã hiểu</button></article>
+    </div>
+
+    <aside id="miuWidget" class="miu-widget">
+      <button id="miuLauncher" class="miu-launcher" aria-label="Cần giúp đỡ hoặc tư vấn? Mở trò chuyện với Miu"><span class="miu-launcher-avatar" aria-hidden="true">🐱</span><span class="miu-launcher-copy"><b>Cần giúp đỡ?</b><small>Hỏi Miu về an toàn số</small></span><i aria-hidden="true"></i></button>
+      <section id="miuChat" class="miu-chat" hidden aria-label="Trò chuyện với Miu Safety Companion">
+        <header class="chat-header"><span class="chat-cat" aria-hidden="true">🐱</span><div><b>Miu Safety Companion</b><small>Sàng lọc cục bộ · chưa phải AI tạo sinh · không gửi tin nhắn</small></div><button id="closeChat" class="icon-button" aria-label="Đóng trò chuyện">×</button></header>
+        <div class="age-band-row"><label for="ageBand">Cách xưng hô</label><select id="ageBand" aria-label="Chọn nhóm tuổi, không bắt buộc"><option value="unknown">Không chọn · dùng lời khuyên an toàn</option><option value="under13">Dưới 13 tuổi</option><option value="13_15">13–15 tuổi</option><option value="16_plus">16 tuổi trở lên</option></select></div>
+        <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text"><div class="chat-bubble miu-message">Chào bạn, mình là Miu. Miu sàng lọc dấu hiệu bằng quy tắc cục bộ, chưa phải AI tạo sinh và có thể nhầm. Đừng gửi thông tin riêng tư nhé.</div></div>
+        <div id="chatStatus" class="chat-status" role="status" aria-live="polite"></div>
+        <div class="chat-suggestions" aria-label="Câu hỏi gợi ý"><button data-suggest="Có người nhắn nhận quà game và xin mã OTP, em chưa gửi gì.">Tin nhắn xin OTP</button><button data-suggest="Em đang sợ và bối rối, có người lạ giục em chuyển tiền.">Em đang lo</button><button data-suggest="Nếu có người giả giọng bố mẹ gọi xin tiền thì làm sao?">Giả giọng người thân</button></div>
+        <div class="chat-tools" aria-label="Công cụ hỗ trợ"><button id="helpMiu" type="button">🆘 Tìm trợ giúp</button><button id="reportMiu" type="button">⚑ Cách báo cáo</button><button id="clearMiuHistory" type="button">⌫ Xóa lịch sử</button></div>
+        <form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Tin nhắn cho Miu</label><input id="chatInput" maxlength="1200" autocomplete="off" spellcheck="true" aria-describedby="chatPrivacy" placeholder="Kể ngắn gọn điều đang làm bạn lo…"><button aria-label="Gửi tin nhắn cho Miu">➤</button></form>
+        <p id="chatPrivacy" class="chat-privacy">Không ghi tên, trường, địa chỉ, số điện thoại, mật khẩu, OTP hay ảnh riêng tư. Miu không lưu hay gửi tin nhắn đi.</p>
+      </section>
+    </aside>
+    <audio id="storyMusic" src="assets/nhac-tet-2026.mp3" preload="none" loop aria-hidden="true"></audio>
+    <audio id="completionSfx" src="assets/crowd-cheer-and-applause.mp3" preload="none" aria-hidden="true"></audio>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
